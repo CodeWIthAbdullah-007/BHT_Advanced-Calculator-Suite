@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">∑</span>
+                <h1>CalcSuite</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="standard">
+                    <span class="nav-icon">🔢</span> Standard
+                </button>
+                <button class="nav-btn" data-target="scientific">
+                    <span class="nav-icon">🔬</span> Scientific
+                </button>
+                <button class="nav-btn" data-target="age">
+                    <span class="nav-icon">🎂</span> Age
+                </button>
+                <button class="nav-btn" data-target="datediff">
+                    <span class="nav-icon">📅</span> Date Difference
+                </button>
+                <button class="nav-btn" data-target="bmi">
+                    <span class="nav-icon">⚖️</span> BMI
+                </button>
+                <button class="nav-btn" data-target="percentage">
+                    <span class="nav-icon">%</span> Percentage
+                </button>
+                <button class="nav-btn" data-target="discount">
+                    <span class="nav-icon">🏷️</span> Discount
+                </button>
+                <button class="nav-btn" data-target="gpa">
+                    <span class="nav-icon">🎓</span> GPA
+                </button>
+                <button class="nav-btn" data-target="history">
+                    <span class="nav-icon">🕘</span> History
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="clearHistoryBtn" class="clear-btn">Clear All History</button>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <section id="standard" class="calc-panel active">
+                <div class="panel-header">
+                    <h2>Standard Calculator</h2>
+                    <p>Basic arithmetic operations</p>
+                </div>
+                <div class="calc-shell">
+                    <div class="display">
+                        <div class="prev-display" id="prevDisplay"></div>
+                        <input type="text" id="stdDisplay" value="0" readonly>
+                    </div>
+                    <div class="keypad">
+                        <button class="key clear" data-action="clear">AC</button>
+                        <button class="key" data-action="delete">⌫</button>
+                        <button class="key" data-action="percent">%</button>
+                        <button class="key op" data-op="/">÷</button>
+
+                        <button class="key num" data-num="7">7</button>
+                        <button class="key num" data-num="8">8</button>
+                        <button class="key num" data-num="9">9</button>
+                        <button class="key op" data-op="*">×</button>
+
+                        <button class="key num" data-num="4">4</button>
+                        <button class="key num" data-num="5">5</button>
+                        <button class="key num" data-num="6">6</button>
+                        <button class="key op" data-op="-">−</button>
+
+                        <button class="key num" data-num="1">1</button>
+                        <button class="key num" data-num="2">2</button>
+                        <button class="key num" data-num="3">3</button>
+                        <button class="key op" data-op="+">+</button>
+
+                        <button class="key num zero" data-num="0">0</button>
+                        <button class="key num" data-num=".">.</button>
+                        <button class="key equals" data-action="equals">=</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="scientific" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Scientific Calculator</h2>
+                    <p>Advanced mathematical functions</p>
+                </div>
+                <div class="calc-shell sci">
+                    <div class="display">
+                        <div class="prev-display" id="sciPrev"></div>
+                        <input type="text" id="sciDisplay" value="0" readonly>
+                    </div>
+                    <div class="keypad sci-keys">
+                        <button class="key func" data-func="sin(">sin</button>
+                        <button class="key func" data-func="cos(">cos</button>
+                        <button class="key func" data-func="tan(">tan</button>
+                        <button class="key func" data-func="log(">log</button>
+                        <button class="key func" data-func="ln(">ln</button>
+                        <button class="key func" data-func="sqrt(">√</button>
+
+                        <button class="key func" data-func="^">x^y</button>
+                        <button class="key func" data-func="!">x!</button>
+                        <button class="key func" data-func="(">(</button>
+                        <button class="key func" data-func=")">)</button>
+                        <button class="key func" data-const="3.14159265359">π</button>
+                        <button class="key func" data-const="2.71828182846">e</button>
+
+                        <button class="key clear" data-sci-action="clear">AC</button>
+                        <button class="key" data-sci-action="delete">⌫</button>
+                        <button class="key" data-sci-action="percent">%</button>
+                        <button class="key op" data-sci-op="/">÷</button>
+
+                        <button class="key num" data-sci-num="7">7</button>
+                        <button class="key num" data-sci-num="8">8</button>
+                        <button class="key num" data-sci-num="9">9</button>
+                        <button class="key op" data-sci-op="*">×</button>
+
+                        <button class="key num" data-sci-num="4">4</button>
+                        <button class="key num" data-sci-num="5">5</button>
+                        <button class="key num" data-sci-num="6">6</button>
+                        <button class="key op" data-sci-op="-">−</button>
+
+                        <button class="key num" data-sci-num="1">1</button>
+                        <button class="key num" data-sci-num="2">2</button>
+                        <button class="key num" data-sci-num="3">3</button>
+                        <button class="key op" data-sci-op="+">+</button>
+
+                        <button class="key num zero" data-sci-num="0">0</button>
+                        <button class="key num" data-sci-num=".">.</button>
+                        <button class="key equals" data-sci-action="equals">=</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="age" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Age Calculator</h2>
+                    <p>Find out your exact age</p>
+                </div>
+                <div class="form-shell">
+                    <div class="field">
+                        <label>Date of Birth</label>
+                        <input type="date" id="birthDate">
+                    </div>
+                    <div class="field">
+                        <label>Age At Date (optional)</label>
+                        <input type="date" id="ageAtDate">
+                    </div>
+                    <button class="primary-btn" id="calcAge">Calculate Age</button>
+                    <div class="result-box" id="ageResult">
+                        <p class="placeholder">Your age will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="datediff" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Date Difference Calculator</h2>
+                    <p>Find the duration between two dates</p>
+                </div>
+                <div class="form-shell">
+                    <div class="field">
+                        <label>From Date</label>
+                        <input type="date" id="dateFrom">
+                    </div>
+                    <div class="field">
+                        <label>To Date</label>
+                        <input type="date" id="dateTo">
+                    </div>
+                    <button class="primary-btn" id="calcDateDiff">Calculate Difference</button>
+                    <div class="result-box" id="dateDiffResult">
+                        <p class="placeholder">Duration will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bmi" class="calc-panel">
+                <div class="panel-header">
+                    <h2>BMI Calculator</h2>
+                    <p>Body Mass Index calculator</p>
+                </div>
+                <div class="form-shell">
+                    <div class="unit-toggle">
+                        <button class="unit-btn active" data-unit="metric">Metric</button>
+                        <button class="unit-btn" data-unit="imperial">Imperial</button>
+                    </div>
+                    <div class="field">
+                        <label>Weight <span id="weightUnit">(kg)</span></label>
+                        <input type="number" id="bmiWeight" placeholder="Enter weight">
+                    </div>
+                    <div class="field">
+                        <label>Height <span id="heightUnit">(cm)</span></label>
+                        <input type="number" id="bmiHeight" placeholder="Enter height">
+                    </div>
+                    <button class="primary-btn" id="calcBmi">Calculate BMI</button>
+                    <div class="result-box" id="bmiResult">
+                        <p class="placeholder">Your BMI will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="percentage" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Percentage Calculator</h2>
+                    <p>Different percentage calculations</p>
+                </div>
+                <div class="form-shell">
+                    <div class="pct-block">
+                        <h3>What is X% of Y?</h3>
+                        <div class="row">
+                            <input type="number" id="pct1X" placeholder="X">
+                            <span>% of</span>
+                            <input type="number" id="pct1Y" placeholder="Y">
+                        </div>
+                        <button class="primary-btn" id="calcPct1">Calculate</button>
+                        <div class="result-mini" id="pct1Result">—</div>
+                    </div>
+                    <div class="pct-block">
+                        <h3>X is what percent of Y?</h3>
+                        <div class="row">
+                            <input type="number" id="pct2X" placeholder="X">
+                            <span>is what % of</span>
+                            <input type="number" id="pct2Y" placeholder="Y">
+                        </div>
+                        <button class="primary-btn" id="calcPct2">Calculate</button>
+                        <div class="result-mini" id="pct2Result">—</div>
+                    </div>
+                    <div class="pct-block">
+                        <h3>Percentage Change</h3>
+                        <div class="row">
+                            <input type="number" id="pct3From" placeholder="Original">
+                            <span>→</span>
+                            <input type="number" id="pct3To" placeholder="New">
+                        </div>
+                        <button class="primary-btn" id="calcPct3">Calculate</button>
+                        <div class="result-mini" id="pct3Result">—</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="discount" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Discount Calculator</h2>
+                    <p>Find final price after discount</p>
+                </div>
+                <div class="form-shell">
+                    <div class="field">
+                        <label>Original Price</label>
+                        <input type="number" id="origPrice" placeholder="0.00">
+                    </div>
+                    <div class="field">
+                        <label>Discount Percentage (%)</label>
+                        <input type="number" id="discPercent" placeholder="0">
+                    </div>
+                    <button class="primary-btn" id="calcDiscount">Calculate</button>
+                    <div class="result-box" id="discountResult">
+                        <p class="placeholder">Discount details will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gpa" class="calc-panel">
+                <div class="panel-header">
+                    <h2>GPA Calculator</h2>
+                    <p>Calculate your Grade Point Average</p>
+                </div>
+                <div class="form-shell">
+                    <div class="gpa-scale">
+                        <label>Grading Scale</label>
+                        <select id="gpaScale">
+                            <option value="4">4.0 Scale</option>
+                            <option value="5">5.0 Scale</option>
+                            <option value="10">10.0 Scale</option>
+                        </select>
+                    </div>
+                    <div id="courseList">
+                        <div class="course-row">
+                            <input type="text" class="course-name" placeholder="Course name">
+                            <select class="course-grade">
+                                <option value="">Grade</option>
+                            </select>
+                            <input type="number" class="course-credit" placeholder="Credits" min="0" step="0.5">
+                            <button class="remove-course">×</button>
+                        </div>
+                    </div>
+                    <button class="secondary-btn" id="addCourse">+ Add Course</button>
+                    <button class="primary-btn" id="calcGpa">Calculate GPA</button>
+                    <div class="result-box" id="gpaResult">
+                        <p class="placeholder">Your GPA will appear here</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="calc-panel">
+                <div class="panel-header">
+                    <h2>Calculation History</h2>
+                    <p>Your recent calculations across all tools</p>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="placeholder">No history yet</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
